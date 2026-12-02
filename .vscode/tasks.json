@@ -1,0 +1,56 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Dev Backoffice (Port 3001)",
+      "type": "npm",
+      "script": "dev",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "vite",
+        "pattern": {
+          "regexp": "^__vite_never_matches__$",
+          "file": 1,
+          "location": 2,
+          "message": 3
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "VITE v",
+          "endsPattern": "Local:"
+        }
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Typecheck (tsc --noEmit)",
+      "type": "npm",
+      "script": "lint",
+      "problemMatcher": [
+        "$tsc"
+      ]
+    },
+    {
+      "label": "Run Unit Tests",
+      "type": "npm",
+      "script": "test",
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Build Production Backoffice",
+      "type": "npm",
+      "script": "build"
+    },
+    {
+      "label": "Build Split (Backoffice + Teknisi)",
+      "type": "npm",
+      "script": "build:split"
+    }
+  ]
+}
